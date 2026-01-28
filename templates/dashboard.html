@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard-full">
+
+    <h1>Dashboard</h1>
+
+    {% if match_found %}
+    <div style="
+        background:#ffe0e0;
+        padding:12px;
+        border-radius:8px;
+        margin-bottom:15px;
+    ">
+        ⚠ Possible match found for your lost item!
+
+        <a href="{{ url_for('matches') }}"
+           style="
+            margin-left:15px;
+            background:#e53935;
+            color:white;
+            padding:6px 12px;
+            border-radius:6px;
+            text-decoration:none;
+           ">
+            View matched items
+        </a>
+    </div>
+    {% endif %}
+
+    <p class="subtitle">Welcome, {{ user.name }}</p>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat-card lost">
+            <h3>Lost Items</h3>
+            <p>{{ lost_count }}</p>
+        </div>
+
+        <div class="stat-card found">
+            <h3>Found Items</h3>
+            <p>{{ found_count }}</p>
+        </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+        <a href="{{ url_for('add_item', item_type='lost') }}" class="btn lost-btn">
+            + Report Lost
+        </a>
+        <a href="{{ url_for('add_item', item_type='found') }}" class="btn found-btn">
+            ✓ Report Found
+        </a>
+    </div>
+
+    <!-- FILTER -->
+    <form method="get" style="margin-bottom:15px;">
+        <input type="date" name="from_date">
+        <input type="date" name="to_date">
+        <button type="submit">Filter</button>
+    </form>
+
+    <!-- SEARCH -->
+    <form method="get" style="margin-bottom:15px;">
+        <input type="text" name="search" placeholder="Search item name">
+        <button type="submit">Search</button>
+    </form>
+
+    <!-- RECENT TABLE -->
+    <h2>Recent Reports</h2>
+
+    <table>
+        <tr>
+            <th>Type</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Date</th>
+        </tr>
+
+        {% for item in recent_items %}
+        <tr>
+            <td>{{ item.item_type }}</td>
+            <td>{{ item.title }}</td>
+            <td>{{ item.description }}</td>
+            <td>{{ item.local_time.strftime("%d-%m-%Y %I:%M %p") }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+
+</div>
+
+</body>
+</html>

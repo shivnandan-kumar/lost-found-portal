@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Report Lost / Found</h2>
+<form method="post" enctype="multipart/form-data">
+  <div class="mb-2">
+    <label>Type</label>
+    <select name="report_type" class="form-select">
+      <option value="Lost">Lost</option>
+      <option value="Found">Found</option>
+    </select>
+  </div>
+  <div class="mb-2"><label>Title</label><input name="title" class="form-control"></div>
+  <div class="mb-2"><label>Description</label><textarea name="description" class="form-control"></textarea></div>
+  <div class="mb-2"><label>Category</label><input name="category" class="form-control"></div>
+  <div class="mb-2"><label>Location</label><input name="location_text" class="form-control"></div>
+  <div class="mb-2"><label>Date (YYYY-MM-DD)</label><input name="date_occurred" class="form-control"></div>
+  <div class="mb-2"><label>Photo (optional)</label><input type="file" name="image" class="form-control"></div>
+  <button class="btn btn-success">Submit</button>
+</form>
+{% endblock %}

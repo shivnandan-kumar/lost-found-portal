@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matched Items</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<body class="dashboard-full">
+
+    <h1>Matched Items</h1>
+    <p class="subtitle">
+    Below are items that possibly match your lost items.
+</p>
+
+    {% if matched_items %}
+        <table>
+            <tr>
+                <th>Item</th>
+                <th>Location</th>
+                <th>Description</th>
+                <th>Finder Name</th>
+                <th>Contact</th>
+            </tr>
+
+            {% for item in matched_items %}
+            <tr>
+                <td>{{ item.title }}</td>
+                <td>{{ item.location }}</td>
+                <td>{{ item.description }}</td>
+                <td>{{ item.user.name }}</td>
+                <td>
+                    <a href="mailto:{{ item.user.email }}" class="contact-btn">
+                        📧 {{ item.user.email }}
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No matched items found.</p>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

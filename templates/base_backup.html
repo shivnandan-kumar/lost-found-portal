@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lost & Found Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .nav-dark { background:#111; color:#fff; }
+    .nav-dark a { color:#ddd; margin-right:18px; text-decoration:none; }
+    .page { padding-top:30px; }
+  </style>
+</head>
+<body>
+<nav class="nav-dark p-3">
+  <div class="container d-flex align-items-center">
+    <a class="me-3" href="{{ url_for('home') }}">Home</a>
+    {% if session.get('user_id') %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('report') }}" class="ms-3">Report</a>
+      {% if session.get('is_admin') %}<a href="{{ url_for('admin') }}" class="ms-3">Admin</a>{% endif %}
+      <a href="{{ url_for('logout') }}" class="ms-auto">Logout</a>
+      <span class="ms-2 text-muted">Hello, {{ session.get('user_name') }}</span>
+    {% else %}
+      <a href="{{ url_for('login') }}" class="ms-3">Login</a>
+      <a href="{{ url_for('register') }}" class="ms-3">Register</a>
+    {% endif %}
+  </div>
+</nav>
+
+<div class="container page">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+        <div class="alert alert-{{ 'success' if cat=='success' else 'danger' if cat=='error' else 'info' }}">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

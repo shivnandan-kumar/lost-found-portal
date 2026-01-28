@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Welcome, {{ user.name }} 👋</h2>
+    <p><b>Email:</b> {{ user.email }}</p>
+    <p>You are successfully logged in.</p>
+
+    <div class="action-btns">
+        <a href="{{ url_for('add_item') }}">➕ Lost Item</a>
+        <a href="{{ url_for('add_item') }}" class="found">✔ Found Item</a>
+    </div>
+
+    <a class="link-btn" href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+</body>
+</html>

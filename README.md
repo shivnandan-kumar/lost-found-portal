@@ -25,9 +25,9 @@ Users can report lost/found items, and admins can manage and resolve cases.
 
 ---
 
-## ⚙️ How to Run Locally
+## How to Run Locally
 
-### 1. Clone the Repository
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/shivnandan-kumar/lost-found-portal.git
